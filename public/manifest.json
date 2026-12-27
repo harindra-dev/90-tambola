@@ -1,7 +1,7 @@
 {
   "name": "90 Tambola",
   "short_name": "90 Tambola",
-  "description": "Host Tambola, Housie, and Bingo with a clear 1 to 90 caller and board.",
+  "description": "Free offline Tambola and Housie number caller with auto-saved games and rules in English, Telugu, and Hindi.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

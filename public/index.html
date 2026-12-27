@@ -18,16 +18,16 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..700&family=Noto+Sans+Telugu:wght@400..700&family=Roboto:wght@100..900&display=swap"
       rel="stylesheet"
     />
-    <title>90 Tambola – Host Tambola, Housie and Bingo Online</title>
+    <title>90 Tambola – Free Offline Tambola & Housie Number Caller</title>
     <meta
       name="description"
-      content="Host Tambola, Housie, and Bingo with 90 Tambola. Call numbers 1 to 90, track the board, save past games, and play on phone, iPad, or laptop."
+      content="Host Tambola, Housie & 90-ball Bingo online or 100% offline. Installable PWA with voice calls, auto-save game state, and rules in English, Telugu & Hindi."
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Harindra Masna" />
     <meta
       name="keywords"
-      content="Tambola, Housie, Bingo, Tambola caller, Housie host, online Tambola board, 90 Tambola"
+      content="offline Tambola caller, Housie number generator without internet, Tambola board app, Housie host, 90 Tambola"
     />
     <link rel="canonical" href="https://90tambola.web.app/" />
     <meta property="og:type" content="website" />
@@ -35,11 +35,11 @@
     <meta property="og:locale" content="en_IN" />
     <meta
       property="og:title"
-      content="90 Tambola – Host Tambola, Housie and Bingo"
+      content="90 Tambola – Free Offline Tambola & Housie Number Caller"
     />
     <meta
       property="og:description"
-      content="A quiet, clear Tambola host board. Call 1 to 90, follow the last five numbers, and keep every game ready to resume."
+      content="Host Tambola, Housie & 90-ball Bingo online or 100% offline. Voice calls, auto-save, and rules in English, Telugu & Hindi."
     />
     <meta property="og:url" content="https://90tambola.web.app/" />
     <meta
@@ -56,11 +56,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="90 Tambola – Host Tambola, Housie and Bingo"
+      content="90 Tambola – Free Offline Tambola & Housie Number Caller"
     />
     <meta
       name="twitter:description"
-      content="A quiet, clear Tambola host board. Call 1 to 90, follow the last five numbers, and keep every game ready to resume."
+      content="Host Tambola, Housie & 90-ball Bingo online or 100% offline. Voice calls, auto-save, and rules in English, Telugu & Hindi."
     />
     <meta
       name="twitter:image"
@@ -70,24 +70,67 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "90 Tambola",
-        "url": "https://90tambola.web.app/",
-        "image": "https://90tambola.web.app/90tambola_icon.png",
-        "description": "Host Tambola, Housie, and Bingo with a clear number caller, last-five history, full 1 to 90 board, and saved past games.",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "INR"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "Harindra Masna",
-          "url": "https://harindra.me"
-        }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "90 Tambola",
+            "url": "https://90tambola.web.app/",
+            "image": "https://90tambola.web.app/90tambola_icon.png",
+            "description": "Host Tambola, Housie, and 90-ball Bingo online or 100% offline with a clear 1 to 90 caller, auto-saved games, and rules in English, Telugu, and Hindi.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Android, iOS, Windows, macOS, Web",
+            "inLanguage": ["en", "te", "hi"],
+            "datePublished": "2026-12-26",
+            "dateModified": "2026-12-27T13:35:14+05:30",
+            "browserRequirements": "Requires HTML5 and Service Worker support for offline play",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "featureList": [
+              "100% offline Tambola and Housie number calling (1 to 90)",
+              "Installable Progressive Web App (PWA) for Android and iOS",
+              "Automatic local save to prevent accidental game data loss",
+              "Device text-to-speech voice announcements",
+              "Gameplay rules in English, Telugu, and Hindi"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Harindra Masna",
+              "url": "https://harindra.me"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I use 90 Tambola offline without an internet connection?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Once you load 90 Tambola once or install it as a home-screen app (PWA), the 1 to 90 number caller and board work 100% offline in areas with zero network coverage."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will I lose my current game if I accidentally refresh or close the app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. 90 Tambola automatically saves your active game progress locally on your device so you can resume unfinished games anytime without losing called numbers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you play 90-ball Tambola or Housie?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each player receives a ticket with 15 numbers across 3 rows and 9 columns. The host draws random numbers from 1 to 90, and players mark matching numbers to claim Early Five, Top Line, Middle Line, Bottom Line, Corners, or Full House."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <script>
@@ -383,7 +426,7 @@
         pointer-events: none;
       }
 
-      .brand h1 {
+      .brand .brand-title {
         font-size: 2.5em;
         font-weight: 650;
         letter-spacing: -0.05em;
@@ -2467,7 +2510,7 @@
           margin-bottom: 2.1em;
         }
 
-        .brand h1 {
+        .brand .brand-title {
           font-size: 2.15em;
         }
 
@@ -2808,7 +2851,13 @@
   </head>
   <body>
     <article class="seo-crawl" aria-hidden="true">
-      <h1>90 Tambola: online Tambola, Housie, and Bingo host board</h1>
+      <p>
+        Last updated
+        <time datetime="2026-12-27T13:35:14+05:30"
+          >27 December 2026, 1:35 PM IST</time
+        >
+      </p>
+      <h1>90 Tambola – Free Offline Tambola and Housie Number Caller</h1>
       <p>
         90 Tambola is a calm digital caller for Tambola, also loved as Housie
         and Bingo. It gives the host one clear board for numbers 1 to 90, so a
@@ -2852,6 +2901,33 @@
           Install 90 Tambola as a home-screen app for a focused hosting session.
         </li>
       </ul>
+      <h2>100% Offline Tambola and Housie Caller, Zero Signal Ready</h2>
+      <p>
+        Hosting Tambola in an apartment clubhouse, basement hall, farmhouse, or
+        travel trip with weak mobile data? Once opened or installed to your home
+        screen, 90 Tambola works completely offline without Wi-Fi or mobile
+        internet. Every called number is automatically saved locally on your
+        device. Even if you accidentally refresh the browser, lock your phone,
+        or switch apps, your live game board stays intact with zero data loss.
+      </p>
+      <h2>100% ఆఫ్‌లైన్ తంబోలా మరియు హౌసీ కాలర్</h2>
+      <p>
+        అపార్ట్‌మెంట్ క్లబ్‌హౌస్, బేస్‌మెంట్ హాల్, ఫామ్‌హౌస్ లేదా ప్రయాణంలో
+        మొబైల్ డేటా బలహీనంగా ఉందా? ఒకసారి తెరిచినా లేదా హోమ్ స్క్రీన్‌కు
+        ఇన్‌స్టాల్ చేసినా, 90 Tambola Wi-Fi లేదా మొబైల్ ఇంటర్నెట్ లేకుండా
+        పూర్తిగా ఆఫ్‌లైన్‌లో పనిచేస్తుంది. కాల్ చేసిన ప్రతి నంబర్ మీ పరికరంలో
+        స్థానికంగా సేవ్ అవుతుంది. బ్రౌజర్ రిఫ్రెష్ చేసినా, ఫోన్ లాక్ చేసినా,
+        యాప్ మార్చినా, కాల్ అయిన నంబర్లు పోకుండా లైవ్ గేమ్ బోర్డ్ అలాగే ఉంటుంది.
+      </p>
+      <h2>100% ऑफ़लाइन तंबोला और हाउसी कॉलर</h2>
+      <p>
+        अपार्टमेंट क्लबहाउस, बेसमेंट हॉल, फार्महाउस या यात्रा में मोबाइल डेटा
+        कमज़ोर है? एक बार खोलने या होम स्क्रीन पर इंस्टॉल करने के बाद, 90
+        Tambola बिना Wi-Fi या मोबाइल इंटरनेट के पूरी तरह ऑफ़लाइन काम करता है।
+        कॉल किया गया हर नंबर आपके डिवाइस पर अपने आप सेव होता है। ब्राउज़र
+        रिफ़्रेश करने, फ़ोन लॉक करने या ऐप बदलने पर भी कॉल किए गए नंबर नहीं खोते
+        और लाइव गेम बोर्ड बना रहता है।
+      </p>
       <h2>How to play Tambola, Housie, and Bingo</h2>
       <p>
         Each player takes a ticket with 15 numbers in three rows and nine
@@ -2950,6 +3026,7 @@
           id="calledHistoryPopup"
           role="dialog"
           aria-labelledby="calledHistoryTitle"
+          aria-hidden="true"
           hidden
         >
           <div class="called-history-modal" id="calledHistoryModal">
@@ -2977,6 +3054,7 @@
           id="creditsPopup"
           role="dialog"
           aria-labelledby="creditsTitle"
+          aria-hidden="true"
           hidden
         >
           <div class="credits-modal" id="creditsModal">
@@ -3222,7 +3300,7 @@
           <section id="home" class="screen home active">
             <div class="brand">
               <div class="brand-mark">90</div>
-              <h1>90 Tambola</h1>
+              <div class="brand-title">90 Tambola</div>
               <p>A quiet, clear board for the host.</p>
             </div>
             <div class="home-actions">
@@ -3262,6 +3340,7 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="deletePrompt"
+            aria-hidden="true"
             hidden
           >
             <div class="delete-modal" id="deleteModal">
@@ -3291,6 +3370,7 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="completePrompt"
+            aria-hidden="true"
             hidden
           >
             <div class="delete-modal" id="completeModal">
@@ -3435,7 +3515,13 @@
       </div>
     </div>
 
-    <div class="rotate-lock" id="rotateLock" role="status" aria-live="polite">
+    <div
+      class="rotate-lock"
+      id="rotateLock"
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
+    >
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <rect x="22" y="8" width="20" height="36" rx="3.5"></rect>
         <path d="M32 38.5h.01"></path>
@@ -4027,6 +4113,7 @@
         const popup = document.getElementById("completePopup");
         popup.classList.remove("open");
         popup.hidden = true;
+        popup.setAttribute("aria-hidden", "true");
       }
 
       function openCompleteConfirm() {
@@ -4036,6 +4123,7 @@
         closeCredits();
         const popup = document.getElementById("completePopup");
         popup.hidden = false;
+        popup.setAttribute("aria-hidden", "false");
         popup.classList.add("open");
         completeConfirmOpenedAt = Date.now();
         completeCountdownLeft = 3;
@@ -4139,6 +4227,7 @@
           "Delete this game?";
         popup.classList.remove("open");
         popup.hidden = true;
+        popup.setAttribute("aria-hidden", "true");
       }
 
       function cancelDeleteConfirm() {
@@ -4155,6 +4244,7 @@
         document.getElementById("deletePrompt").textContent =
           "Delete this game?";
         popup.hidden = false;
+        popup.setAttribute("aria-hidden", "false");
         popup.classList.add("open");
         deleteConfirmOpenedAt = Date.now();
       }
@@ -4169,6 +4259,7 @@
         document.getElementById("deletePrompt").textContent =
           "Delete all (" + count + ") games?";
         popup.hidden = false;
+        popup.setAttribute("aria-hidden", "false");
         popup.classList.add("open");
         deleteConfirmOpenedAt = Date.now();
       }
@@ -4448,6 +4539,7 @@
         const infoBtn = document.getElementById("infoBtn");
         popup.classList.toggle("open", isOpen);
         popup.hidden = !isOpen;
+        popup.setAttribute("aria-hidden", isOpen ? "false" : "true");
         infoBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
         infoBtn.setAttribute(
           "aria-label",
@@ -4463,6 +4555,7 @@
         const popup = document.getElementById("calledHistoryPopup");
         popup.classList.toggle("open", isOpen);
         popup.hidden = !isOpen;
+        popup.setAttribute("aria-hidden", isOpen ? "false" : "true");
       }
 
       function closeCalledHistory() {
@@ -4672,11 +4765,22 @@
         event.stopPropagation();
       });
 
+      function syncRotateLockAria() {
+        const lock = document.getElementById("rotateLock");
+        if (!lock) return;
+        lock.setAttribute(
+          "aria-hidden",
+          tiltLockQuery.matches ? "false" : "true",
+        );
+      }
+
       mobilePortraitQuery.addEventListener("change", () => {
         placePlayTools();
         placeTimerContents();
         syncMobileTimerRing();
       });
+      tiltLockQuery.addEventListener("change", syncRotateLockAria);
+      syncRotateLockAria();
       window.addEventListener("resize", syncMobileTimerRing);
       placePlayTools();
       placeTimerContents();
