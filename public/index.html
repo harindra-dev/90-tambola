@@ -4806,5 +4806,37 @@
         });
       }
     </script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+      import {
+        getAnalytics,
+        isSupported,
+      } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+      const fallbackConfig = {
+        apiKey: "AIzaSyCeIqRKtTIeEPh7eEKehNc9_hlCCgd0SkI",
+        appId: "1:135921825540:web:3f99e5e3361bf4cda98251",
+        authDomain: "com-tambolagame.firebaseapp.com",
+        measurementId: "G-VF2H5FGMDR",
+        messagingSenderId: "135921825540",
+        projectId: "com-tambolagame",
+        storageBucket: "com-tambolagame.firebasestorage.app",
+      };
+
+      async function loadFirebaseConfig() {
+        try {
+          const response = await fetch("/__/firebase/init.json");
+          if (response.ok) return await response.json();
+        } catch (e) {}
+        return fallbackConfig;
+      }
+
+      try {
+        if (await isSupported()) {
+          const app = initializeApp(await loadFirebaseConfig());
+          getAnalytics(app);
+        }
+      } catch (e) {}
+    </script>
   </body>
 </html>

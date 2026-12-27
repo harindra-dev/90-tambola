@@ -1,4 +1,4 @@
-const CACHE_NAME = "tambola-host-v65";
+const CACHE_NAME = "tambola-host-v66";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -34,6 +34,7 @@ self.addEventListener("fetch", (event) => {
 
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  if (requestUrl.pathname.startsWith("/__/")) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
