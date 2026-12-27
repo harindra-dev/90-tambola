@@ -1,4 +1,4 @@
-const CACHE_NAME = "tambola-host-v52";
+const CACHE_NAME = "tambola-host-v55";
 const APP_SHELL = [
   "./",
   "./index.html",

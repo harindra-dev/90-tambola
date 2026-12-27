@@ -87,11 +87,6 @@
         --menu-bg: #ffffff;
         --menu-hover: #f8f9fe;
         --overlay: rgba(18, 32, 68, 0.32);
-        --safe-top: 1em;
-        --safe-bottom: 1em;
-        --safe-top: max(1em, env(safe-area-inset-top, 0px));
-        --safe-bottom: max(1em, env(safe-area-inset-bottom, 0px));
-        --play-avail-h: calc(100dvh - var(--safe-top) - var(--safe-bottom));
       }
 
       html.dark {
@@ -157,7 +152,9 @@
       html,
       body {
         width: 100%;
-        height: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
         background: var(--stage);
         color: var(--ink);
         font-family:
@@ -171,7 +168,7 @@
         place-items: stretch;
         min-height: 100dvh;
         overflow-x: hidden;
-        overflow-y: visible;
+        overflow-y: auto;
       }
 
       html.roboto,
@@ -189,15 +186,14 @@
 
       .play-area {
         position: relative;
-        width: 100vw;
-        height: 100dvh;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
         display: grid;
-        place-items: center;
-        overflow-x: hidden;
+        place-items: stretch;
+        overflow-x: clip;
         overflow-y: visible;
-        padding-top: var(--safe-top);
-        padding-bottom: var(--safe-bottom);
-        container-type: size;
+        container-type: inline-size;
         background:
           radial-gradient(
             ellipse 90% 55% at 50% -8%,
@@ -215,18 +211,22 @@
       .play-board {
         position: relative;
         width: 100%;
-        height: 100%;
-        overflow: hidden;
-        font-size: min(calc(100cqw / 48), calc(100cqh / 64));
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: clip;
+        overflow-y: visible;
+        font-size: min(calc(100cqw / 48), calc(100dvh / 64));
       }
 
       .app {
-        height: 100%;
+        height: auto;
+        min-height: 100dvh;
       }
 
       .screen {
         display: none;
-        height: 100%;
+        height: auto;
+        min-height: 100dvh;
       }
 
       .screen.active {
@@ -237,7 +237,7 @@
       .home,
       .history {
         align-items: center;
-        justify-content: center;
+        justify-content: safe center;
         padding: 2.5em 1.5em;
         background:
           radial-gradient(
@@ -317,9 +317,58 @@
       }
 
       .home-actions {
-        width: min(21.25em, 100%);
+        width: auto;
         display: grid;
+        justify-items: center;
         gap: 0.75em;
+      }
+
+      #startGameBtn {
+        width: auto;
+        min-width: 9.25em;
+        padding-left: 1.35em;
+        padding-right: 1.35em;
+      }
+
+      .home-recent {
+        width: min(40em, 100%);
+        margin-top: 3em;
+      }
+
+      .home-recent[hidden] {
+        display: none;
+      }
+
+      .home-recent .game-list {
+        width: 100%;
+      }
+
+      .home-recent .game-card {
+        touch-action: pan-y;
+      }
+
+      .home-see-more {
+        display: block;
+        margin: 0.95em auto 0;
+        padding: 0.35em 0.5em;
+        border: 0;
+        background: none;
+        color: #6f6f6f;
+        font-size: 0.9375em;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-align: center;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+        box-shadow: none;
+      }
+
+      html.dark .home-see-more {
+        color: #a3a3a3;
+      }
+
+      .home-see-more[hidden] {
+        display: none;
       }
 
       .btn {
@@ -486,7 +535,7 @@
         margin-top: 0;
       }
 
-      .game-card .game-status {
+      .game-status {
         flex: 0 0 auto;
         display: inline-block;
         margin-top: 0;
@@ -498,12 +547,12 @@
         line-height: 1.2;
       }
 
-      .game-card .game-status.done {
+      .game-status.done {
         background: #d8f3e1;
         color: #1b7a3a;
       }
 
-      .game-card .game-status.live {
+      .game-status.live {
         background: #ffe7a8;
         color: #8a5a00;
       }
@@ -697,9 +746,24 @@
         border-color: #3c3c3c;
       }
 
+      .complete-confirm {
+        background: #1b7a3a;
+        color: #ffffff;
+      }
+
+      .complete-confirm:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      html.dark .complete-confirm {
+        background: #2f9e57;
+      }
+
       .game-screen {
-        height: 100%;
-        overflow: hidden;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
         background:
           radial-gradient(
             ellipse 80% 42% at 50% -6%,
@@ -709,20 +773,44 @@
           linear-gradient(180deg, var(--game-top) 0%, var(--paper) 100%);
       }
 
+      #game {
+        min-height: calc(
+          100dvh - env(safe-area-inset-top, 0px) -
+            env(safe-area-inset-bottom, 0px)
+        );
+      }
+
+      .play-area.in-game .play-board,
+      .play-area.in-game .app {
+        min-height: calc(
+          100dvh - env(safe-area-inset-top, 0px) -
+            env(safe-area-inset-bottom, 0px)
+        );
+      }
+
       .top-bar {
-        height: 3.5em;
+        height: auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 1em 0 1.25em;
+        padding: 1em 1em 0.4em 1.25em;
       }
 
       .game-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5em;
+        min-width: 0;
         font-size: 0.8125em;
         color: var(--ink-soft);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.01em;
+      }
+
+      .game-meta .game-status {
+        font-size: 0.923em;
       }
 
       .hamburger {
@@ -758,7 +846,7 @@
         left: 50%;
         display: block;
         width: 1.05em;
-        height: 0.1em;
+        height: 0.2em;
         margin-left: -0.525em;
         background: var(--blue-ink);
         border-radius: 999px;
@@ -769,12 +857,11 @@
       }
 
       .hamburger span:nth-child(1) {
-        top: calc(50% - 0.48em);
+        top: calc(50% - 0.58em);
       }
 
       .hamburger span:nth-child(2) {
         top: calc(50% - 0.1em);
-        height: 0.2em;
       }
 
       .hamburger span:nth-child(3) {
@@ -787,7 +874,7 @@
       }
 
       .hamburger.open span:nth-child(1) {
-        top: calc(50% - 0.05em);
+        top: calc(50% - 0.1em);
         transform: rotate(45deg);
       }
 
@@ -796,28 +883,27 @@
       }
 
       .hamburger.open span:nth-child(3) {
-        top: calc(50% - 0.05em);
+        top: calc(50% - 0.1em);
         transform: rotate(-45deg);
       }
 
       .stage {
-        flex: 1;
-        min-height: 0;
+        position: static;
+        flex: 1 0 auto;
+        height: auto;
         display: flex;
         flex-direction: column;
-        padding: 0.25em 1em 1em;
-        gap: 0.75em;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 0.25em 1em 2em;
+        gap: 0.4em;
       }
 
-      .top-section {
-        height: 40%;
-        display: flex;
-        gap: 0.75em;
-        min-height: 0;
+      .rotate-lock {
+        display: none;
       }
 
       .called-pane,
-      .timer-pane,
       .board-section {
         background: linear-gradient(
           180deg,
@@ -832,7 +918,8 @@
       }
 
       .called-pane {
-        width: 68%;
+        width: 100%;
+        flex: 0 0 auto;
         padding: 1em 1em 0.875em;
         display: flex;
         flex-direction: column;
@@ -852,8 +939,15 @@
         display: flex;
         align-items: center;
         gap: 0.625em;
-        margin-bottom: 0.875em;
-        min-height: 4.25em;
+        overflow: visible;
+        padding: 0.5em 0.35em 1.05em;
+        margin: -0.5em -0.35em -1.05em;
+        min-height: calc(4.25em + 1.55em);
+      }
+
+      .called-pane .called-history-label,
+      .called-pane .called-coins {
+        display: none;
       }
 
       .last-five .coin:not(.empty) {
@@ -907,6 +1001,21 @@
           inset 0 -0.18em 0.32em rgba(16, 36, 96, 0.28),
           0 0 0 0.1em rgba(51, 105, 214, 0.35),
           0 0.28em 0.6em rgba(26, 52, 136, 0.32);
+      }
+
+      .last-five button.coin.plus-coin {
+        color: #8f6a08;
+        text-shadow: none;
+        background: #fff6d8;
+        font-size: 1.05em;
+        letter-spacing: -0.04em;
+        box-shadow:
+          inset 0 0 0 0.12em #c49212,
+          0 0.16em 0.4em rgba(166, 124, 0, 0.24);
+      }
+
+      .last-five button.coin.plus-coin::after {
+        display: none;
       }
 
       .coin {
@@ -1033,13 +1142,17 @@
       }
 
       .timer-pane {
-        width: 32%;
+        width: 100%;
+        flex: 0 0 auto;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 1.15em 1em;
         min-width: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
       }
 
       .timer {
@@ -1100,6 +1213,10 @@
         transform: rotate(-90deg);
       }
 
+      .timer-ring-rect {
+        display: none;
+      }
+
       .timer circle {
         fill: none;
         stroke-width: 5.5;
@@ -1124,6 +1241,15 @@
       @keyframes spin-timer {
         from {
           stroke-dashoffset: 283;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes spin-timer-rect {
+        from {
+          stroke-dashoffset: 100;
         }
         to {
           stroke-dashoffset: 0;
@@ -1167,7 +1293,9 @@
       }
 
       .board-section {
-        flex: 1;
+        position: static;
+        flex: 0 0 auto;
+        height: auto;
         min-height: 0;
         padding: 0.875em 0.875em 0.75em;
         display: flex;
@@ -1175,15 +1303,33 @@
       }
 
       .board {
-        flex: 1;
-        min-height: 0;
+        --board-gap: 0.375em;
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        max-width: 100%;
         display: grid;
-        grid-template-columns: repeat(10, 1fr);
-        grid-template-rows: repeat(9, 1fr);
-        gap: 0.375em;
+        grid-template-columns: repeat(10, auto);
+        grid-template-rows: repeat(9, auto);
+        gap: var(--board-gap);
+        justify-content: center;
+        align-content: center;
+        container-type: inline-size;
       }
 
       .cell {
+        --viewport-short: min(100vw, 100dvh);
+        --tile-size: min(
+          calc((100cqw - 9 * var(--board-gap)) / 10),
+          calc((var(--viewport-short) - 9 * var(--board-gap)) / 10),
+          calc((var(--viewport-short) - 8 * var(--board-gap)) / 9)
+        );
+        width: var(--tile-size);
+        height: var(--tile-size);
+        max-width: 100%;
+        max-height: 100%;
+        aspect-ratio: 1 / 1;
         border-radius: 0.75em;
         display: grid;
         place-items: center;
@@ -1255,10 +1401,10 @@
 
       .drawer {
         position: absolute;
-        top: 3.75em;
+        top: 4.25em;
         right: 0.75em;
         width: min(18.5em, calc(100% - 1.5em));
-        height: calc(100% - 4.5em);
+        height: calc(100% - 5em);
         background: linear-gradient(
           180deg,
           var(--drawer-top) 0%,
@@ -1267,10 +1413,13 @@
         border: 0.0625em solid var(--drawer-border);
         border-radius: 1.25em;
         z-index: 21;
-        transform: translateX(calc(100% + 1.25em));
+        transform: translateX(calc(100% + 1.5em));
+        pointer-events: none;
+        visibility: hidden;
         transition:
           transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.28s ease;
+          box-shadow 0.28s ease,
+          visibility 0s linear 0.28s;
         padding: 1.5em 1.125em;
         display: flex;
         flex-direction: column;
@@ -1280,6 +1429,12 @@
 
       .drawer.open {
         transform: translateX(0);
+        pointer-events: auto;
+        visibility: visible;
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease,
+          visibility 0s;
         box-shadow:
           -0.75em 0 2em rgba(51, 105, 214, 0.1),
           0 0.75em 2em rgba(51, 105, 214, 0.08);
@@ -1403,7 +1558,7 @@
 
       .play-tools {
         position: absolute;
-        top: 0.4375em;
+        top: 1em;
         right: 1em;
         z-index: 23;
         display: flex;
@@ -1556,12 +1711,12 @@
         color: #ffffff;
       }
 
-      html.dark .game-card .game-status.done {
+      html.dark .game-status.done {
         background: #1d3d2a;
         color: #8ee0a8;
       }
 
-      html.dark .game-card .game-status.live {
+      html.dark .game-status.live {
         background: #4a3a12;
         color: #f0c85a;
       }
@@ -1747,6 +1902,15 @@
           0 0.32em 0.7em rgba(0, 0, 0, 0.42);
       }
 
+      html.dark .last-five .coin.plus-coin {
+        color: #f0c85a;
+        text-shadow: none;
+        background: #2d2d2d;
+        box-shadow:
+          inset 0 0 0 0.12em #f0c85a,
+          0 0.18em 0.45em rgba(0, 0, 0, 0.35);
+      }
+
       html.dark .picked {
         text-shadow:
           0 0.04em 0 rgba(255, 255, 255, 0.12),
@@ -1766,7 +1930,7 @@
 
       .credits-popup {
         position: absolute;
-        top: 3.5em;
+        top: 4.15em;
         right: 1em;
         bottom: 1em;
         left: 1em;
@@ -1781,7 +1945,7 @@
       }
 
       .play-area.in-game .credits-popup {
-        top: 3.75em;
+        top: 4.25em;
       }
 
       .credits-popup.open {
@@ -2008,9 +2172,456 @@
         border-color: #3c3c3c;
       }
 
+      .called-history-popup {
+        position: absolute;
+        top: 4.15em;
+        right: 1em;
+        bottom: 1em;
+        left: 1em;
+        z-index: 31;
+        display: grid;
+        place-items: stretch;
+        padding: 0;
+        background: transparent;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease;
+      }
+
+      .play-area.in-game .called-history-popup {
+        top: 4.25em;
+      }
+
+      .called-history-popup.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .called-history-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        overflow: auto;
+        padding: 1.15em 1.2em 1.25em;
+        background: linear-gradient(
+          180deg,
+          var(--drawer-top) 0%,
+          var(--drawer-bottom) 100%
+        );
+        border: 0.0625em solid var(--drawer-border);
+        border-radius: 1.15em;
+        box-shadow:
+          0 0.75em 2em rgba(51, 105, 214, 0.14),
+          0 0.35em 1em rgba(18, 32, 68, 0.1);
+      }
+
+      .called-history-empty {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.95em;
+        font-weight: 500;
+      }
+
+      .called-history-coins {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 0.5em;
+      }
+
+      .called-history-coins .coin {
+        width: 2.7692em;
+        height: 2.7692em;
+        font-size: 0.8125em;
+        color: #ffffff;
+        text-shadow: 0 0.04em 0.08em rgba(16, 36, 96, 0.28);
+        background:
+          radial-gradient(
+            circle at 30% 22%,
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(255, 255, 255, 0.16) 16%,
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 50% 46%,
+            #7eb0f5 0%,
+            #4586ea 22%,
+            #3369d6 52%,
+            #2146b1 78%,
+            #1a3488 100%
+          );
+        box-shadow:
+          inset 0 -0.14em 0.24em rgba(16, 36, 96, 0.28),
+          0 0.16em 0.36em rgba(26, 52, 136, 0.28);
+      }
+
+      html.dark .called-history-modal {
+        box-shadow:
+          0 0.75em 2em rgba(0, 0, 0, 0.4),
+          0 0 0.8em rgba(51, 105, 214, 0.14);
+      }
+
+      html.dark .called-history-coins .coin {
+        color: #ffffff;
+        background:
+          radial-gradient(
+            circle at 30% 22%,
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(255, 255, 255, 0.16) 16%,
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 50% 46%,
+            #7eb0f5 0%,
+            #4586ea 22%,
+            #3369d6 52%,
+            #2146b1 78%,
+            #1a3488 100%
+          );
+        box-shadow:
+          inset 0 -0.14em 0.24em rgba(16, 36, 96, 0.32),
+          0 0.18em 0.4em rgba(0, 0, 0, 0.35);
+      }
+
       html.dark .credits-link {
         background: #2d2d2d;
         border-color: #3c3c3c;
+      }
+
+      @media (max-width: 600px) and (orientation: portrait) {
+        .play-area {
+          padding-top: env(safe-area-inset-top);
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .play-board {
+          font-size: clamp(13.5px, 3.85vw, 16px);
+        }
+
+        .home {
+          padding: 1.75em 1.1em;
+        }
+
+        .history {
+          padding: 4.2em 1.1em 1.75em;
+        }
+
+        .brand {
+          margin-bottom: 2.1em;
+        }
+
+        .brand h1 {
+          font-size: 2.15em;
+        }
+
+        .home-actions {
+          width: auto;
+        }
+
+        .btn {
+          min-height: 3.15em;
+          font-size: 1.05em;
+        }
+
+        .history-head,
+        .game-list {
+          width: 100%;
+        }
+
+        .game-card .game-card-date,
+        .game-card .game-status,
+        .game-card .game-progress-pct {
+          font-size: 0.95em;
+        }
+
+        .play-area.in-game .game-meta {
+          max-width: calc(100% - 3.5em);
+          font-size: 0.95em;
+          line-height: 1.3;
+        }
+
+        .play-area.in-game .drawer .play-tools {
+          position: static;
+          top: auto;
+          right: auto;
+          left: auto;
+          z-index: auto;
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.4em;
+          width: 100%;
+          margin: 0 0 0.35em;
+        }
+
+        .play-area.in-game .drawer .play-tools .icon-toggle {
+          flex: 0 0 2.7em;
+        }
+
+        .icon-toggle,
+        .hamburger {
+          width: 2.7em;
+          height: 2.7em;
+        }
+
+        .stage {
+          padding: 0.35em 0.7em 1.75em;
+          gap: 0.75em;
+        }
+
+        .called-pane,
+        .timer-pane {
+          width: 100%;
+        }
+
+        .called-pane,
+        .board-section {
+          border-radius: 0.7em;
+        }
+
+        .called-pane {
+          flex: 0 0 auto;
+          min-height: 10.5em;
+          padding: 0.7em 0.7em 0.6em;
+        }
+
+        .called-coins {
+          min-height: 2.8em;
+        }
+
+        .pane-label {
+          font-size: 0.78em;
+          margin-bottom: 0.45em;
+        }
+
+        .last-five {
+          gap: 0.35em;
+          padding: 0.45em 0.3em 1.1em;
+          margin: -0.45em -0.3em -0.55em;
+          min-height: calc(3.15em + 1.55em);
+          min-width: 0;
+          max-width: 100%;
+          overflow-x: auto;
+          overflow-y: auto;
+          flex-wrap: nowrap;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .last-five .coin,
+        .last-five .coin.latest {
+          width: 2.45em;
+          height: 2.45em;
+          flex: 0 0 auto;
+        }
+
+        .last-five .coin.latest {
+          font-size: 1.15em;
+        }
+
+        .called-coins .coin {
+          font-size: 0.95em;
+        }
+
+        .timer-pane {
+          flex: 0 0 auto;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: center;
+          gap: 0.4em;
+          padding: 0.55em 0.7em;
+          cursor: pointer;
+        }
+
+        .timer {
+          width: 100%;
+          height: auto;
+          min-height: 0;
+          aspect-ratio: 16 / 6;
+          border-radius: 2.75em;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.12em;
+          padding: 0.72em 0.8em 0.78em;
+        }
+
+        .timer-ring-circle {
+          display: none;
+        }
+
+        .timer .timer-ring-rect {
+          display: block;
+          transform: none;
+        }
+
+        .timer-ring-rect rect {
+          fill: none;
+          stroke-width: 4;
+          vector-effect: non-scaling-stroke;
+        }
+
+        .timer-ring-rect .progress {
+          stroke-dasharray: 100;
+          stroke-dashoffset: 100;
+        }
+
+        .timer.spinning .timer-ring-rect .progress {
+          animation: spin-timer-rect 2s linear forwards;
+        }
+
+        .picked {
+          width: auto;
+          height: auto;
+          font-size: 4.2em;
+        }
+
+        .timer-hint {
+          margin-top: 0;
+          font-size: 0.85em;
+          order: -1;
+        }
+
+        .board-section {
+          padding: 0.6em 0.5em 0.5em;
+        }
+
+        .board {
+          --board-gap: 0.28em;
+          gap: var(--board-gap);
+        }
+
+        .cell {
+          border-radius: 0.55em;
+          font-size: 1em;
+        }
+
+        .drawer {
+          right: 0.55em;
+          width: min(20.5em, calc(100% - 1.1em));
+        }
+
+        .play-area.in-game .drawer {
+          top: 4.25em;
+          height: calc(100% - 5em);
+        }
+
+        .credits-popup {
+          top: 4.15em;
+          right: 0.55em;
+          bottom: 0.55em;
+          left: 0.55em;
+        }
+
+        .play-area.in-game .credits-popup {
+          top: 4.25em;
+        }
+
+        .credits-popup h4 {
+          font-size: 1.15em;
+        }
+
+        .credits-popup p,
+        .credits-popup li {
+          font-size: 1em;
+          line-height: 1.45;
+        }
+
+        .credits-link {
+          font-size: 0.82em;
+        }
+      }
+
+      @media (orientation: portrait) and (max-width: 1024px) {
+        .called-pane {
+          flex: 0 0 auto;
+          min-height: 0;
+        }
+
+        .called-history-popup {
+          top: 4.15em;
+          right: 0.55em;
+          bottom: 0.55em;
+          left: 0.55em;
+        }
+
+        .play-area.in-game .called-history-popup {
+          top: 4.25em;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
+        .called-pane,
+        .board-section {
+          border-radius: 1em;
+        }
+      }
+
+      @media (min-width: 1025px) {
+        .game-screen {
+          align-items: center;
+        }
+
+        .top-bar {
+          width: 100%;
+          align-self: stretch;
+        }
+
+        .stage {
+          width: 768px;
+          max-width: 768px;
+          min-height: 1024px;
+          height: auto;
+          margin-left: auto;
+          margin-right: auto;
+          flex: 0 0 auto;
+        }
+      }
+
+      @media (orientation: landscape) and (pointer: coarse) {
+        html,
+        body {
+          overflow: hidden;
+        }
+
+        .play-area {
+          visibility: hidden;
+        }
+
+        .rotate-lock {
+          position: fixed;
+          inset: 0;
+          z-index: 80;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 1.1em;
+          padding: env(safe-area-inset-top) env(safe-area-inset-right)
+            env(safe-area-inset-bottom) env(safe-area-inset-left);
+          background: var(--paper);
+          color: var(--ink);
+          text-align: center;
+        }
+
+        .rotate-lock svg {
+          width: 4.5em;
+          height: 4.5em;
+          fill: none;
+          stroke: var(--blue);
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        .rotate-lock p {
+          margin: 0;
+          max-width: 16em;
+          font-size: 1.15em;
+          font-weight: 700;
+          line-height: 1.35;
+        }
       }
     </style>
   </head>
@@ -2089,6 +2700,33 @@
               <path d="M20 4.8V9h-4.2"></path>
             </svg>
           </button>
+        </div>
+        <div
+          class="called-history-popup"
+          id="calledHistoryPopup"
+          role="dialog"
+          aria-labelledby="calledHistoryTitle"
+          hidden
+        >
+          <div class="called-history-modal" id="calledHistoryModal">
+            <div class="credits-popup-head">
+              <div class="credits-popup-kicker" id="calledHistoryTitle">
+                Called numbers
+              </div>
+              <button
+                class="credits-close"
+                id="calledHistoryCloseBtn"
+                type="button"
+                aria-label="Close called numbers"
+              >
+                ×
+              </button>
+            </div>
+            <p class="called-history-empty" id="calledHistoryEmpty" hidden>
+              No numbers called yet
+            </p>
+            <div class="called-history-coins" id="calledHistoryCoins"></div>
+          </div>
         </div>
         <div
           class="credits-popup"
@@ -2345,11 +2983,13 @@
             </div>
             <div class="home-actions">
               <button class="btn btn-primary" id="startGameBtn">
-                Start Game
+                Start New Game
               </button>
-              <button class="btn btn-secondary" id="viewPastBtn">
-                View Past Games
-                <span class="past-count" id="pastGamesCount">(0)</span>
+            </div>
+            <div class="home-recent" id="homeRecent" hidden>
+              <div class="game-list" id="homeGameList"></div>
+              <button class="home-see-more" id="homeSeeMoreBtn" type="button">
+                See more
               </button>
             </div>
           </section>
@@ -2401,6 +3041,36 @@
             </div>
           </div>
 
+          <div
+            class="delete-popup"
+            id="completePopup"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="completePrompt"
+            hidden
+          >
+            <div class="delete-modal" id="completeModal">
+              <p id="completePrompt">Complete this game?</p>
+              <div class="delete-actions">
+                <button
+                  class="delete-cancel"
+                  id="completeCancelBtn"
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="complete-confirm"
+                  id="completeConfirmBtn"
+                  type="button"
+                  disabled
+                >
+                  Complete (3s)
+                </button>
+              </div>
+            </div>
+          </div>
+
           <section id="game" class="screen game-screen">
             <header class="top-bar">
               <div class="game-meta" id="gameMeta">Game</div>
@@ -2416,27 +3086,58 @@
             </header>
 
             <div class="stage">
-              <div class="top-section">
-                <div class="called-pane">
-                  <div class="pane-label">Last five called</div>
-                  <div class="last-five" id="lastFive"></div>
-                  <div class="pane-label">Called numbers</div>
-                  <div class="called-coins" id="calledCoins"></div>
-                </div>
-                <div class="timer-pane">
-                  <button
-                    class="timer"
-                    id="timerBtn"
-                    aria-label="Call next number"
+              <div class="timer-pane">
+                <button
+                  class="timer"
+                  id="timerBtn"
+                  aria-label="Call next number"
+                >
+                  <svg
+                    class="timer-ring-circle"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
                   >
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <circle class="track" cx="50" cy="50" r="45"></circle>
-                      <circle class="progress" cx="50" cy="50" r="45"></circle>
-                    </svg>
-                    <div class="picked" id="pickedNumber">—</div>
-                  </button>
-                  <div class="timer-hint" id="timerHint">Tap to call</div>
+                    <circle class="track" cx="50" cy="50" r="45"></circle>
+                    <circle class="progress" cx="50" cy="50" r="45"></circle>
+                  </svg>
+                  <svg
+                    class="timer-ring-rect"
+                    viewBox="0 0 320 72"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      class="track"
+                      x="3"
+                      y="3"
+                      width="314"
+                      height="66"
+                      rx="36"
+                      ry="36"
+                      pathLength="100"
+                    ></rect>
+                    <rect
+                      class="progress"
+                      x="3"
+                      y="3"
+                      width="314"
+                      height="66"
+                      rx="36"
+                      ry="36"
+                      pathLength="100"
+                    ></rect>
+                  </svg>
+                  <div class="picked" id="pickedNumber">—</div>
+                </button>
+                <div class="timer-hint" id="timerHint">Tap to call</div>
+              </div>
+
+              <div class="called-pane">
+                <div class="pane-label">Last five called</div>
+                <div class="last-five" id="lastFive"></div>
+                <div class="pane-label called-history-label">
+                  Called numbers
                 </div>
+                <div class="called-coins" id="calledCoins"></div>
               </div>
 
               <div class="board-section">
@@ -2488,6 +3189,18 @@
           </button>
         </aside>
       </div>
+    </div>
+
+    <div class="rotate-lock" id="rotateLock" role="status" aria-live="polite">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="22" y="8" width="20" height="36" rx="3.5"></rect>
+        <path d="M32 38.5h.01"></path>
+        <path d="M14 28c2.8-8.4 9.2-14 18-14"></path>
+        <path d="M14 28l-1.2-6.2L19 24"></path>
+        <path d="M50 36c-2.8 8.4-9.2 14-18 14"></path>
+        <path d="M50 36l1.2 6.2L45 40"></path>
+      </svg>
+      <p>Rotate your device to portrait to play.</p>
     </div>
 
     <script>
@@ -2690,7 +3403,74 @@
           .querySelector(".play-area")
           .classList.toggle("in-game", name === "game");
         closeMenu();
-        if (name === "home") updatePastGamesCount();
+        closeCalledHistory();
+        closeCompleteConfirm();
+        placePlayTools();
+        if (name === "home") {
+          updatePastGamesCount();
+          renderHomeRecent();
+        }
+      }
+
+      const mobilePortraitQuery = window.matchMedia(
+        "(max-width: 600px) and (orientation: portrait)",
+      );
+      const tiltLockQuery = window.matchMedia(
+        "(orientation: landscape) and (pointer: coarse)",
+      );
+
+      function placePlayTools() {
+        const tools = document.querySelector(".play-tools");
+        const board = document.querySelector(".play-board");
+        const drawer = document.getElementById("drawer");
+        const inGame = document
+          .querySelector(".play-area")
+          .classList.contains("in-game");
+        if (mobilePortraitQuery.matches && inGame) {
+          if (tools.parentElement !== drawer) {
+            drawer.insertBefore(tools, drawer.firstChild);
+          }
+        } else if (tools.parentElement !== board) {
+          board.insertBefore(tools, board.firstChild);
+        }
+        placeTimerContents();
+        syncMobileTimerRing();
+      }
+
+      function placeTimerContents() {
+        const pane = document.querySelector(".timer-pane");
+        const button = document.getElementById("timerBtn");
+        const hint = document.getElementById("timerHint");
+        const picked = document.getElementById("pickedNumber");
+        if (!pane || !button || !hint || !picked) return;
+        if (picked.parentElement !== button) button.appendChild(picked);
+        if (mobilePortraitQuery.matches) {
+          if (hint.parentElement !== button) button.insertBefore(hint, picked);
+        } else if (hint.parentElement !== pane) {
+          pane.insertBefore(hint, button.nextSibling);
+        }
+      }
+
+      function syncMobileTimerRing() {
+        const button = document.getElementById("timerBtn");
+        const svg = button && button.querySelector(".timer-ring-rect");
+        if (!button || !svg || !mobilePortraitQuery.matches) return;
+        const width = button.clientWidth;
+        const height = button.clientHeight;
+        if (!width || !height) return;
+        const inset = 3;
+        const corner =
+          parseFloat(getComputedStyle(button).borderTopLeftRadius) || 0;
+        const radius = Math.max(0, corner - inset);
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        svg.querySelectorAll("rect").forEach((rect) => {
+          rect.setAttribute("x", String(inset));
+          rect.setAttribute("y", String(inset));
+          rect.setAttribute("width", String(Math.max(0, width - inset * 2)));
+          rect.setAttribute("height", String(Math.max(0, height - inset * 2)));
+          rect.setAttribute("rx", String(radius));
+          rect.setAttribute("ry", String(radius));
+        });
       }
 
       function applyTheme() {
@@ -2723,6 +3503,7 @@
           audioOn ? "Turn audio off" : "Turn audio on",
         );
         if (!audioOn && window.speechSynthesis) {
+          speakToken += 1;
           window.speechSynthesis.cancel();
         }
       }
@@ -2754,21 +3535,46 @@
         if (audioOn) unlockSpeech();
       }
 
+      let speakToken = 0;
+      let activeUtterance = null;
+
       function parts(value) {
         const spoken = String(value);
+        if (spoken.length === 1) {
+          return [spoken, "Single digit", spoken];
+        }
         return [spoken].concat(spoken.split(""), spoken);
       }
 
       function speakCalledNumber(value) {
         if (!audioOn || !window.speechSynthesis) return;
         const synth = window.speechSynthesis;
+        const token = ++speakToken;
+        const queue = parts(value);
         synth.cancel();
-        parts(value).forEach((part) => {
-          const utterance = new SpeechSynthesisUtterance(part);
+
+        const speakNext = (index) => {
+          if (token !== speakToken || !audioOn || index >= queue.length) return;
+          if (synth.paused) synth.resume();
+          const utterance = new SpeechSynthesisUtterance(queue[index]);
           utterance.lang = "en-US";
           utterance.rate = 0.7;
+          activeUtterance = utterance;
+          let advanced = false;
+          const advance = () => {
+            if (advanced) return;
+            advanced = true;
+            speakNext(index + 1);
+          };
+          utterance.onend = advance;
+          utterance.onerror = advance;
           synth.speak(utterance);
-        });
+        };
+
+        setTimeout(() => {
+          if (token !== speakToken || !audioOn) return;
+          speakNext(0);
+        }, 60);
       }
 
       function formatTime(ts) {
@@ -2803,17 +3609,43 @@
           }
           row.appendChild(coin);
         });
+        const hiddenCount = game.called.length - 5;
+        if (hiddenCount > 0) {
+          const plus = document.createElement("button");
+          plus.className = "coin plus-coin";
+          plus.type = "button";
+          plus.textContent = "+" + hiddenCount;
+          plus.setAttribute(
+            "aria-label",
+            "Show " + hiddenCount + " more called numbers",
+          );
+          plus.addEventListener("click", (event) => {
+            event.stopPropagation();
+            openCalledHistory();
+          });
+          row.appendChild(plus);
+        }
       }
 
-      function renderCalledCoins(game) {
-        const wrap = document.getElementById("calledCoins");
+      function fillCalledCoins(wrap, values) {
         wrap.innerHTML = "";
-        game.called.forEach((value) => {
+        values.forEach((value) => {
           const coin = document.createElement("div");
           coin.className = "coin";
           coin.textContent = value;
           wrap.appendChild(coin);
         });
+      }
+
+      function renderCalledCoins(game) {
+        const newestFirst = game.called.slice().reverse();
+        fillCalledCoins(document.getElementById("calledCoins"), newestFirst);
+        fillCalledCoins(
+          document.getElementById("calledHistoryCoins"),
+          newestFirst,
+        );
+        const empty = document.getElementById("calledHistoryEmpty");
+        empty.hidden = game.called.length > 0;
       }
 
       function renderBoard(game) {
@@ -2837,10 +3669,14 @@
 
       function renderGame() {
         if (!currentGame) return;
-        document.getElementById("gameMeta").textContent =
-          "Game " +
-          displayGameId(currentGame) +
-          (currentGame.complete ? " · Complete" : "");
+        const gameMeta = document.getElementById("gameMeta");
+        gameMeta.replaceChildren("Game " + displayGameId(currentGame));
+        if (currentGame.complete) {
+          const completeTag = document.createElement("span");
+          completeTag.className = "game-status done";
+          completeTag.textContent = "Complete";
+          gameMeta.appendChild(completeTag);
+        }
         const latest = currentGame.called[currentGame.called.length - 1];
         document.getElementById("pickedNumber").textContent =
           latest == null ? "—" : latest;
@@ -2857,6 +3693,7 @@
         renderLastFive(currentGame);
         renderCalledCoins(currentGame);
         renderBoard(currentGame);
+        syncMobileTimerRing();
       }
 
       function openGame(game) {
@@ -2879,6 +3716,7 @@
       }
 
       function callNextNumber() {
+        if (tiltLockQuery.matches) return;
         if (!currentGame || currentGame.complete || spinning) return;
         const remaining = remainingNumbers(currentGame);
         if (!remaining.length) return;
@@ -2912,6 +3750,64 @@
         persistGame(currentGame);
         localStorage.removeItem(ACTIVE_KEY);
         showScreen("home");
+      }
+
+      let completeCountdownTimer = null;
+      let completeCountdownLeft = 0;
+      let completeConfirmOpenedAt = 0;
+
+      function stopCompleteCountdown() {
+        if (completeCountdownTimer) {
+          clearInterval(completeCountdownTimer);
+          completeCountdownTimer = null;
+        }
+      }
+
+      function updateCompleteConfirmBtn() {
+        const btn = document.getElementById("completeConfirmBtn");
+        if (completeCountdownLeft > 0) {
+          btn.disabled = true;
+          btn.textContent = "Complete (" + completeCountdownLeft + "s)";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Complete";
+        }
+      }
+
+      function closeCompleteConfirm() {
+        stopCompleteCountdown();
+        completeCountdownLeft = 0;
+        const popup = document.getElementById("completePopup");
+        popup.classList.remove("open");
+        popup.hidden = true;
+      }
+
+      function openCompleteConfirm() {
+        if (!currentGame || currentGame.complete) return;
+        closeMenu();
+        closeCalledHistory();
+        closeCredits();
+        const popup = document.getElementById("completePopup");
+        popup.hidden = false;
+        popup.classList.add("open");
+        completeConfirmOpenedAt = Date.now();
+        completeCountdownLeft = 3;
+        updateCompleteConfirmBtn();
+        stopCompleteCountdown();
+        completeCountdownTimer = setInterval(() => {
+          completeCountdownLeft -= 1;
+          if (completeCountdownLeft <= 0) {
+            completeCountdownLeft = 0;
+            stopCompleteCountdown();
+          }
+          updateCompleteConfirmBtn();
+        }, 1000);
+      }
+
+      function confirmCompleteGame() {
+        if (completeCountdownLeft > 0) return;
+        closeCompleteConfirm();
+        completeGame();
       }
 
       let pendingDeleteId = null;
@@ -3035,6 +3931,7 @@
         localStorage.removeItem(ACTIVE_KEY);
         currentGame = null;
         renderHistory();
+        renderHomeRecent();
       }
 
       function deleteStoredGame(id) {
@@ -3056,7 +3953,8 @@
         row.classList.add("removing");
         const finish = () => {
           row.remove();
-          if (!document.querySelector(".game-swipe")) renderHistory();
+          renderHomeRecent();
+          if (!document.querySelector("#gameList .game-swipe")) renderHistory();
         };
         row.addEventListener("transitionend", finish, { once: true });
         setTimeout(finish, 320);
@@ -3178,6 +4076,80 @@
         });
       }
 
+      function createGameCard(game) {
+        const card = document.createElement("button");
+        card.className = "game-card";
+        card.type = "button";
+        const calledCount = Array.isArray(game.called) ? game.called.length : 0;
+        const fillPct = Math.max(0, Math.min(100, (calledCount / TOTAL) * 100));
+        const pctLabel = Math.round(fillPct);
+        card.innerHTML =
+          '<span class="game-card-top">' +
+          '<span class="game-card-date">' +
+          "<strong>" +
+          displayGameId(game) +
+          "</strong>" +
+          "</span>" +
+          '<span class="game-status ' +
+          (game.complete ? "done" : "live") +
+          '">' +
+          (game.complete ? "Complete" : "In progress") +
+          "</span>" +
+          "</span>" +
+          '<span class="game-progress-row">' +
+          '<span class="game-progress' +
+          (game.complete ? "" : " live") +
+          '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+          pctLabel +
+          '" aria-label="' +
+          pctLabel +
+          '% complete">' +
+          '<span class="game-progress-fill' +
+          (game.complete ? "" : " live") +
+          '" style="width:' +
+          fillPct +
+          '%"></span>' +
+          "</span>" +
+          '<span class="game-progress-pct">' +
+          pctLabel +
+          "%</span>" +
+          "</span>";
+        return card;
+      }
+
+      function createSwipeRow(game) {
+        const row = document.createElement("div");
+        row.className = "game-swipe";
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "game-delete";
+        deleteBtn.type = "button";
+        deleteBtn.textContent = "Delete";
+        const card = createGameCard(game);
+        row.appendChild(deleteBtn);
+        row.appendChild(card);
+        bindGameSwipe(row, card, game.id);
+        return row;
+      }
+
+      function renderHomeRecent() {
+        const wrap = document.getElementById("homeRecent");
+        const list = document.getElementById("homeGameList");
+        if (!wrap || !list) return;
+        const allGames = pruneGames(loadGames());
+        const games = allGames.slice(0, 3);
+        const remaining = Math.max(0, allGames.length - games.length);
+        const seeMoreBtn = document.getElementById("homeSeeMoreBtn");
+        list.innerHTML = "";
+        wrap.hidden = !games.length;
+        games.forEach((game) => {
+          list.appendChild(createSwipeRow(game));
+        });
+        if (seeMoreBtn) {
+          seeMoreBtn.hidden = remaining === 0;
+          seeMoreBtn.textContent = "See more (+" + remaining + ")";
+        }
+      }
+
       function renderHistory() {
         const list = document.getElementById("gameList");
         const games = loadGames();
@@ -3191,58 +4163,7 @@
           return;
         }
         games.forEach((game) => {
-          const row = document.createElement("div");
-          row.className = "game-swipe";
-          const deleteBtn = document.createElement("button");
-          deleteBtn.className = "game-delete";
-          deleteBtn.type = "button";
-          deleteBtn.textContent = "Delete";
-          const card = document.createElement("button");
-          card.className = "game-card";
-          card.type = "button";
-          const calledCount = Array.isArray(game.called)
-            ? game.called.length
-            : 0;
-          const fillPct = Math.max(
-            0,
-            Math.min(100, (calledCount / TOTAL) * 100),
-          );
-          const pctLabel = Math.round(fillPct);
-          card.innerHTML =
-            '<span class="game-card-top">' +
-            '<span class="game-card-date">' +
-            "<strong>" +
-            displayGameId(game) +
-            "</strong>" +
-            "</span>" +
-            '<span class="game-status ' +
-            (game.complete ? "done" : "live") +
-            '">' +
-            (game.complete ? "Complete" : "In progress") +
-            "</span>" +
-            "</span>" +
-            '<span class="game-progress-row">' +
-            '<span class="game-progress' +
-            (game.complete ? "" : " live") +
-            '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
-            pctLabel +
-            '" aria-label="' +
-            pctLabel +
-            '% complete">' +
-            '<span class="game-progress-fill' +
-            (game.complete ? "" : " live") +
-            '" style="width:' +
-            fillPct +
-            '%"></span>' +
-            "</span>" +
-            '<span class="game-progress-pct">' +
-            pctLabel +
-            "%</span>" +
-            "</span>";
-          row.appendChild(deleteBtn);
-          row.appendChild(card);
-          bindGameSwipe(row, card, game.id);
-          list.appendChild(row);
+          list.appendChild(createSwipeRow(game));
         });
       }
 
@@ -3291,21 +4212,46 @@
         setCreditsOpen(false);
       }
 
+      function setCalledHistoryOpen(isOpen) {
+        const popup = document.getElementById("calledHistoryPopup");
+        popup.classList.toggle("open", isOpen);
+        popup.hidden = !isOpen;
+      }
+
+      function closeCalledHistory() {
+        setCalledHistoryOpen(false);
+      }
+
+      function openCalledHistory() {
+        if (!currentGame) return;
+        closeMenu();
+        closeCredits();
+        renderCalledCoins(currentGame);
+        setCalledHistoryOpen(true);
+      }
+
       function toggleCredits() {
         const opening = !document
           .getElementById("creditsPopup")
           .classList.contains("open");
-        if (opening) closeMenu();
+        if (opening) {
+          closeMenu();
+          closeCalledHistory();
+        }
         setCreditsOpen(opening);
       }
 
       document
         .getElementById("startGameBtn")
         .addEventListener("click", startFreshGame);
-      document.getElementById("viewPastBtn").addEventListener("click", () => {
+      function openPastGames() {
         renderHistory();
         showScreen("history");
-      });
+      }
+
+      document
+        .getElementById("homeSeeMoreBtn")
+        .addEventListener("click", openPastGames);
       document.getElementById("deleteAllBtn").addEventListener("click", () => {
         openDeleteAllConfirm();
       });
@@ -3339,6 +4285,14 @@
       document
         .getElementById("timerBtn")
         .addEventListener("click", callNextNumber);
+      document
+        .querySelector(".timer-pane")
+        .addEventListener("click", (event) => {
+          if (tiltLockQuery.matches) return;
+          if (!mobilePortraitQuery.matches) return;
+          if (event.target.closest("#timerBtn")) return;
+          callNextNumber();
+        });
       document.getElementById("menuBtn").addEventListener("click", toggleMenu);
       document.getElementById("overlay").addEventListener("click", closeMenu);
       document.getElementById("menuBackBtn").addEventListener("click", () => {
@@ -3348,7 +4302,28 @@
       });
       document
         .getElementById("completeBtn")
-        .addEventListener("click", completeGame);
+        .addEventListener("click", openCompleteConfirm);
+      document
+        .getElementById("completeCancelBtn")
+        .addEventListener("click", (event) => {
+          event.stopPropagation();
+          closeCompleteConfirm();
+        });
+      document
+        .getElementById("completeConfirmBtn")
+        .addEventListener("click", (event) => {
+          event.stopPropagation();
+          confirmCompleteGame();
+        });
+      document
+        .getElementById("completeModal")
+        .addEventListener("click", (event) => {
+          event.stopPropagation();
+        });
+      document.getElementById("completePopup").addEventListener("click", () => {
+        if (Date.now() - completeConfirmOpenedAt < 450) return;
+        closeCompleteConfirm();
+      });
       document.getElementById("themeBtn").addEventListener("click", (event) => {
         event.stopPropagation();
         toggleTheme();
@@ -3391,8 +4366,25 @@
       document.getElementById("creditsPopup").addEventListener("click", () => {
         closeCredits();
       });
+      document
+        .getElementById("calledHistoryCloseBtn")
+        .addEventListener("click", (event) => {
+          event.stopPropagation();
+          closeCalledHistory();
+        });
+      document
+        .getElementById("calledHistoryModal")
+        .addEventListener("click", (event) => {
+          event.stopPropagation();
+        });
+      document
+        .getElementById("calledHistoryPopup")
+        .addEventListener("click", () => {
+          closeCalledHistory();
+        });
       document.addEventListener("click", () => {
         closeCredits();
+        closeCalledHistory();
       });
       document
         .getElementById("menuBtn")
@@ -3433,12 +4425,23 @@
         event.stopPropagation();
       });
 
+      mobilePortraitQuery.addEventListener("change", () => {
+        placePlayTools();
+        placeTimerContents();
+        syncMobileTimerRing();
+      });
+      window.addEventListener("resize", syncMobileTimerRing);
+      placePlayTools();
+      placeTimerContents();
+      syncMobileTimerRing();
+
       applyTheme();
       applyFont();
       applyAudio();
       localStorage.removeItem("tambola.voice");
       cleanupStoredGames();
       updatePastGamesCount();
+      renderHomeRecent();
 
       const activeId = localStorage.getItem(ACTIVE_KEY);
       if (activeId) {
