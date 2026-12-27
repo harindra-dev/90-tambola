@@ -1,6 +1,7 @@
 {
   "name": "90 Tambola",
   "short_name": "90 Tambola",
+  "description": "Host Tambola, Housie, and Bingo with a clear 1 to 90 caller and board.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
